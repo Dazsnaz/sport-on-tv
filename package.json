@@ -1,0 +1,9 @@
+{
+  "name": "sport-on-tv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Search sporting events and see which TV and streaming channels show them, in the UK and worldwide.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

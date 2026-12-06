@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sport on TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday: a TV listings page you scan with a cup of tea
+   IDEA the printed sport-on-telly page: big hanging kick-off times, channel names in bold
+   PICTURE the schedule itself, each event with its UK channels up front and the world folded beneath
+   COLOUR white paper / night ink, black type, signal red for live TV, blue for streaming
+   TYPE Barlow Condensed 800 for times and fixtures + Barlow for text
+   LAYOUT title and controls in a red band; listings below; phone stacks controls then list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1113);--ink:light-dark(#111111,#f1f1ee);--mute:light-dark(#5d5f63,#a3a6aa);--line:light-dark(#e3e3e0,#2a2d31);--red:#e4002b;--redink:light-dark(#c10024,#ff5c72);--blue:light-dark(#0b55d9,#7fb0ff);--chip:light-dark(#f4f4f2,#1b1e21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.top{background:var(--red);color:#fff}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(34px,5vw,52px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 20px;font-size:17px;opacity:.92;max-width:62ch}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.ctl label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select{width:100%;font:16px Barlow,sans-serif;padding:11px 12px;border:0;border-radius:6px;background:#fff;color:#111;min-height:46px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:600 15px Barlow,sans-serif;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.chips button span{opacity:.75;font-weight:500;margin-left:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:4px}
+.meta h2{font:800 30px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.meta p{margin:0;color:var(--mute)}
+.ev{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.t{font:800 34px/1 "Barlow Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:4px}
+.sp{font-size:14px;font-weight:600;color:var(--redink)}
+.nm{font:800 clamp(22px,2.6vw,28px)/1.1 "Barlow Condensed",sans-serif;margin:2px 0 8px}
+.chs{display:flex;flex-wrap:wrap;gap:6px}
+.ch{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;background:var(--chip);border-radius:5px;padding:5px 9px;font-weight:600;font-size:15px}
+.ch i{font-style:normal;font-size:12px;font-weight:600;color:var(--blue);border:1px solid currentColor;border-radius:3px;padding:0 4px}
+.ch b{font-weight:500;color:var(--mute);font-size:13px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+.world{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:10px 22px;margin-top:8px}
+.world h4{margin:0;font-size:14px;color:var(--mute);font-weight:600}
+.world div div{font-size:15px}
+.none{padding:40px 0;color:var(--mute);font-size:18px}
+.days{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:2px}
+.days button{flex:none;font:600 15px Barlow,sans-serif;border:0;background:rgba(0,0,0,.18);color:#fff;border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.days button[aria-pressed=true]{background:#111;color:#fff}
+.lg{color:var(--mute);font-weight:600;font-size:14px}
+.note{color:var(--mute);font-size:14px;margin-top:24px;max-width:75ch}
+@media(max-width:600px){.ctl{grid-template-columns:1fr}.ev{grid-template-columns:4.2em minmax(0,1fr);gap:2px 12px}.t{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.ev{animation:in .25s ease-out both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style></head><body>
+<header class="top band"><div class="wrap">
+<h1>Sport on TV and streaming</h1>
+<p class="sub">Find a team, a competition or a sport and see which channels are showing it, in the UK or anywhere in the world.</p>
+<div class="ctl">
+<div><label for="q">Team, competition or channel</label><input id="q" type="search" list="teams" placeholder="e.g. Arsenal, Premier League, Sky Sports" autocomplete="off"><datalist id="teams"></datalist></div>
+<div><label for="where">Showing in</label><select id="where"></select></div>
+</div>
+<div class="days" id="days" role="group" aria-label="Day"></div>
+<div class="chips" id="sports" role="group" aria-label="Sport"></div>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="meta"><h2 id="day"></h2><p id="count"></p></div>
+<div id="list"><p class="none">Loading listings…</p></div>
+<p class="note" id="note">Listings from TheSportsDB. Times are UK time. "Stream" marks channels that are apps or streaming services rather than broadcast TV.</p>
+</div></main>
+<script>
+{
+const HOME='United Kingdom';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STREAM=/(\+|plus|pass|player|prime|peacock|dazn|kayo|stan sport|fubo|iplayer|sport live|play\b|viaplay|\.tv|\.com|sony liv|okko|sportbox|qq sports|iqiyi|voyo|optus|elf game|exxen|paramount|hbo max|magentatv|fight pass|wwe network|now\b|discovery\+|youtube|apple tv)/i;
+const TZ='Europe/London';
+const fmtT=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const fmtD=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:TZ});
+const fmtDs=new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:TZ});
+const fmtDay=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:TZ});
+const ymd=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);
+const sel=document.getElementById('where'),q=document.getElementById('q'),list=document.getElementById('list'),sportsEl=document.getElementById('sports'),daysEl=document.getElementById('days');
+let saved={};try{saved=JSON.parse(localStorage.getItem('sotv')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sotv',JSON.stringify({where:sel.value}))}catch(e){}};
+let sport='All',events=[],sample=false;
+const now=Date.now();
+const days=[...Array(9)].map((_,i)=>new Date(now+(i-1)*864e5));
+let day=ymd(new Date(now));
+daysEl.innerHTML=days.map((d,i)=>`<button type="button" data-d="${ymd(d)}">${i===0?'Yesterday':i===1?'Today':i===2?'Tomorrow':fmtDay.format(d)}</button>`).join('');
+function setCountries(){
+  const cs=[...new Set(events.flatMap(e=>e.chans.map(c=>c.country)).filter(Boolean)),HOME].filter((v,i,a)=>a.indexOf(v)===i).sort();
+  const cur=sel.value||saved.where||HOME;
+  sel.innerHTML='<option value="*">Worldwide (all countries)</option>'+cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  sel.value=cs.includes(cur)||cur==='*'?cur:HOME;
+  const teams=new Set();events.forEach(e=>{[e.home,e.away,e.league].forEach(t=>t&&teams.add(t));if(!e.home)e.name.split(/ vs | v /).forEach(t=>teams.add(t.trim()))});
+  document.getElementById('teams').innerHTML=[...teams].sort().map(t=>`<option value="${esc(t)}">`).join('');
+}
+function matches(e,where,term,anySport){
+  if(!anySport&&sport!=='All'&&e.sport!==sport)return false;
+  if(where!=='*'&&!e.chans.some(c=>c.country===where))return false;
+  if(!term)return true;
+  const hay=[e.name,e.sport,e.league,e.home,e.away,...e.chans.map(c=>c.ch)].join(' ').toLowerCase();
+  return term.split(/\s+/).every(w=>hay.includes(w));
+}
+const chip=(c,showCountry)=>`<span class="ch">${esc(c.ch)}${c.stream?'<i>Stream</i>':''}${showCountry?` <b>${esc(c.country)}</b>`:''}</span>`;
+function render(){
+  daysEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===day));
+  const where=sel.value,term=q.value.trim().toLowerCase();
+  const base=events.filter(e=>matches(e,where,term,true));
+  const counts={};base.forEach(e=>counts[e.sport]=(counts[e.sport]||0)+1);
+  const sports=['All',...Object.keys(counts).sort((a,b)=>counts[b]-counts[a])];
+  if(!sports.includes(sport))sport='All';
+  sportsEl.innerHTML=sports.map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${s===sport}">${esc(s)}<span>${s==='All'?base.length:counts[s]}</span></button>`).join('');
+  const shown=events.filter(e=>matches(e,where,term));
+  const chanSet=new Set();shown.forEach(e=>e.chans.forEach(c=>{if(where==='*'||c.country===where)chanSet.add(c.ch)}));
+  const place=where==='*'?'worldwide':'on '+(where===HOME?'UK':where)+' TV and streaming';
+  document.getElementById('count').textContent=`${shown.length} event${shown.length===1?'':'s'} ${place}, across ${chanSet.size} channel${chanSet.size===1?'':'s'}`;
+  if(!shown.length){list.innerHTML=`<p class="none">${events.length?'Nothing matches that'+(where!=='*'?' in '+esc(where)+'. Try Worldwide in "Showing in".':'.'):'No TV listings for this day yet.'}</p>`;return}
+  list.innerHTML=shown.map(e=>{
+    const local=where==='*'?[]:e.chans.filter(c=>c.country===where);
+    const others=e.chans.filter(c=>where==='*'||c.country!==where);
+    const byC={};others.forEach(c=>(byC[c.country]=byC[c.country]||[]).push(c));
+    const cs=Object.keys(byC).sort((a,b)=>(a===HOME?-1:b===HOME?1:a.localeCompare(b)));
+    const worldGrid=`<div class="world">${cs.map(c=>`<div><h4>${esc(c)}</h4>${byC[c].map(x=>`<div>${esc(x.ch)}${x.stream?' (stream)':''}</div>`).join('')}</div>`).join('')}</div>`;
+    let body;
+    if(where==='*'){const lead=others.some(c=>c.country===HOME)?others.filter(c=>c.country===HOME):others.slice(0,3);body=`<div class="chs">${lead.map(c=>chip(c,true)).join('')}</div>`+(cs.length>1?`<details><summary>On ${others.length} channels in ${cs.length} countries</summary>${worldGrid}</details>`:'')}
+    else{body=`<div class="chs">${local.map(c=>chip(c,false)).join('')}</div>`+(cs.length?`<details><summary>Also on ${others.length} channel${others.length===1?'':'s'} in ${cs.length} other countr${cs.length===1?'y':'ies'}</summary>${worldGrid}</details>`:'')}
+    return `<article class="ev"><div class="t">${fmtT.format(e.date)}<small>${fmtDs.format(e.date)}</small></div><div><div class="sp">${esc(e.sport)}${e.league?` <span class="lg">· ${esc(e.league)}</span>`:''}</div><h3 class="nm">${esc(e.name)}</h3>${body}</div></article>`;
+  }).join('');
+}
+async function load(d){
+  day=d;list.innerHTML='<p class="none">Loading listings…</p>';render();
+  try{
+    const r=await fetch('/api/day?d='+encodeURIComponent(d));
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Listings are unavailable right now');
+    const data=await r.json();
+    sample=data.sample;
+    events=(data.events||[]).map(e=>({...e,date:new Date(e.ts),chans:e.chans.map(c=>({...c,stream:STREAM.test(c.ch)}))}));
+    document.getElementById('day').textContent=fmtD.format(new Date(data.date+'T12:00:00Z'));
+    document.getElementById('note').textContent=(sample?'Demo mode: showing a sample day (22 June 2024) until the TheSportsDB key is set. ':'')+'Listings from TheSportsDB. Times are UK time. "Stream" marks channels that are apps or streaming services.';
+    setCountries();render();
+  }catch(err){events=[];list.innerHTML=`<p class="none">${esc(err.message)}</p>`;document.getElementById('count').textContent=''}
+}
+daysEl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)load(b.dataset.d)});
+sportsEl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;sport=b.dataset.s;render()});
+q.addEventListener('input',render);
+sel.addEventListener('change',()=>{save();render()});
+load(day);
+}
+</script></body></html>
